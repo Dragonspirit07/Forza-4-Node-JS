@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forza 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        
+        <!-- Menu -->
+        <div id="menuScreen" class="screen active">
+            <h1>FORZA 4</h1>
+            <button id="findMatchBtn" class="btn">Trova Partita</button>
+        </div>
+
+        <!-- Attesa -->
+        <div id="waitingScreen" class="screen">
+            <h2>Ricerca avversario...</h2>
+            <div class="spinner"></div>
+            <button id="cancelBtn" class="btn">Annulla</button>
+        </div>
+
+        <!-- Gioco -->
+        <div id="gameScreen" class="screen">
+            <div class="info">
+                <div id="player1" class="player-box">
+                    <div class="disc red"></div>
+                    <span>Giocatore 1</span>
+                </div>
+                
+                <div id="turnInfo" class="turn-info">
+                    Turno: <span id="currentTurn">Giocatore 1</span>
+                </div>
+                
+                <div id="player2" class="player-box">
+                    <div class="disc yellow"></div>
+                    <span>Giocatore 2</span>
+                </div>
+            </div>
+
+            <div id="board"></div>
+            
+            <button id="leaveBtn" class="btn">Esci</button>
+        </div>
+
+        <!-- Fine partita -->
+        <div id="endScreen" class="screen">
+            <h2 id="resultText"></h2>
+            <button id="rematchBtn" class="btn">Rivincita</button>
+            <button id="menuBtn" class="btn">Menu</button>
+        </div>
+
+    </div>
+
+    <!-- SOCKET.IO: Include automaticamente la libreria -->
+    <script src="/socket.io/socket.io.js"></script>
+    
+    <script src="client.js"></script>
+</body>
+</html>

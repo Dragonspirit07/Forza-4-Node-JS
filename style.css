@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #1a1a2e, #16213e);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Schermate */
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Titoli */
+h1 {
+    font-size: 4rem;
+    margin-bottom: 40px;
+    color: #ff6b6b;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+/* Bottoni */
+.btn {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.btn:hover {
+    background: #ee5555;
+}
+
+/* Spinner attesa */
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ff6b6b;
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Info giocatori */
+.info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.player-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    border-radius: 10px;
+}
+
+.player-box.active {
+    background: rgba(255, 107, 107, 0.3);
+    border: 2px solid #ff6b6b;
+}
+
+.turn-info {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Dischi */
+.disc {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.disc.red {
+    background: #ff6b6b;
+}
+
+.disc.yellow {
+    background: #ffd93d;
+}
+
+/* Griglia di gioco */
+#board {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    background: #0f3460;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.cell {
+    width: 70px;
+    height: 70px;
+    background: #1a1a2e;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.cell:hover {
+    background: #2a2a3e;
+}
+
+.cell.red {
+    background: #ff6b6b;
+}
+
+.cell.yellow {
+    background: #ffd93d;
+}
+
+.cell.win {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    .info {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    #board {
+        gap: 5px;
+        padding: 10px;
+    }
+    
+    .cell {
+        width: 40px;
+        height: 40px;
+    }
+}
